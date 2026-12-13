@@ -1,24 +1,42 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+# Dépendances
+node_modules/
 
-node_modules
-dist
-dist-ssr
+# Compilation
+dist/
+dev-dist/
+*.tsbuildinfo
+
+# Tests et couverture
+coverage/
+
+# Variables d'environnement
+.env
+.env.*
+!.env.example
 *.local
 
-# Editor directories and files
+# Journaux
+logs/
+*.log
+npm-debug.log*
+
+# Caches et fichiers temporaires
+.cache/
+.eslintcache
+.vite/
+*.tmp
+*.swp
+
+# Éditeurs
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
+.idea/
 *.sw?
+
+# Systèmes d'exploitation
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archives de livraison
+*.zip

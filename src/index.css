@@ -1,4 +1,30 @@
 @import "tailwindcss";
 @plugin "daisyui" {
-    themes: night;
+  themes:
+    night --default,
+    winter;
+}
+
+kbd {
+  font-family: ui-monospace, monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Thème clair : le texte des variantes pâles de DaisyUI est illisible (contraste < 4,5). */
+[data-theme="winter"] :is(.badge-soft, .badge-ghost, .badge-outline, .btn-soft) {
+  color: var(--color-base-content);
+}
+
+[data-theme="winter"] .text-error {
+  color: color-mix(in oklab, var(--color-error) 55%, black);
 }

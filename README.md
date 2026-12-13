@@ -1,74 +1,77 @@
-# 📝 Todo Priority App
+# Todo Priority App
 
-Une application de gestion de tâches (To-Do List) moderne, réactive et esthétique. Conçue pour vous aider à organiser vos journées efficacement grâce à un système de priorités, de catégories et de minuteurs intégrés.
+Liste de tâches personnelle en français : priorités, catégories, échéances et minuteur.
+Sans compte ni serveur : les données restent dans votre navigateur.
 
-## ✨ Fonctionnalités
+![Aperçu de l'application](docs/images/apercu.png)
 
-* **Ajout et suppression de tâches** : Interface simple et intuitive.
-* **Système de priorités** : Classez vos tâches en *Urgent*, *Moyenne* ou *Basse*.
-* **Catégories** : Organisez vos tâches par contexte (*Travail*, *Personnel*, *Courses*).
-* **Minuteur personnalisable** : Assignez un compte à rebours (de 1 à 30 minutes) à une tâche spécifique. Un badge animé vous avertit lorsque le temps est écoulé !
-* **Glisser-déposer (Drag & Drop)** : Réorganisez l'ordre de vos tâches manuellement en les faisant glisser.
-* **Filtres dynamiques** : Affichez uniquement les tâches correspondant à une priorité donnée.
-* **Sauvegarde automatique** : Toutes vos tâches sont sauvegardées dans le `localStorage` de votre navigateur. Vos données restent intactes même après avoir actualisé ou fermé la page.
-* **Sélection multiple** : Sélectionnez plusieurs tâches pour les marquer comme terminées en un seul clic.
-* **Thème sombre** : Profitez d'une interface agréable pour les yeux grâce au thème `night` de DaisyUI.
-* **100% Responsive** : L'application s'adapte parfaitement aux téléphones, tablettes et ordinateurs.
+## Fonctionnalités
 
-## 🛠️ Technologies utilisées
+- Ajout, modification, suppression avec annulation
+- Priorités (Urgente, Moyenne, Basse) et catégories personnalisables
+- Saisie rapide : `Lait #courses !urgent`
+- Échéances, retards et tâches récurrentes (jour, semaine, mois)
+- Sous-tâches
+- Minuteur avec démarrage, pause, remise à zéro, signal sonore et notification
+- Tâches terminées conservées et restaurables
+- Recherche, filtres, tri et réorganisation à la souris, au doigt ou au clavier
+- Export et import JSON
+- Thème sombre, clair ou système
+- Application installable, utilisable hors ligne
 
-Ce projet a été construit avec les technologies suivantes :
+## Technologies
 
-* **React 19** (via Vite)
-* **TypeScript** (pour un code robuste et typé)
-* **Tailwind CSS v4** (pour le style utilitaire)
-* **DaisyUI v5** (composants UI et thème `night`)
-* **Lucide React** (pour les icônes SVG)
+React 19, TypeScript, Vite 7, Tailwind CSS 4, DaisyUI 5, dnd-kit, lucide-react,
+vite-plugin-pwa, Vitest et Testing Library.
 
-## 🚀 Installation et Lancement
+## Prérequis
 
-Pour exécuter ce projet localement sur votre machine, suivez ces étapes :
+- Node.js 22.12 ou plus récent (version conseillée dans `.nvmrc`)
+- npm
+- Navigateur récent
 
-### Prérequis
-* [Node.js](https://nodejs.org/) (version 20.19+ ou 22.12+ recommandée)
-* Un gestionnaire de paquets (npm, pnpm ou yarn)
+## Installation et lancement
 
-### Étapes
+```bash
+npm ci
+npm run dev        # http://localhost:5173
+```
 
-1. **Cloner le dépôt :**
-   ```bash
-   git clone https://github.com/MJoel-Neel/todo-priority-app.git
-   ```
+## Configuration
 
-2. **Se déplacer dans le dossier du projet :**
-   ```bash
-   cd todo-priority-app
-   ```
+Aucune n'est nécessaire en local. Les variables facultatives sont décrites dans
+[`.env.example`](.env.example) et [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
-3. **Installer les dépendances :**
-   ```bash
-   npm install
-   ```
+## Commandes
 
-4. **Lancer le serveur de développement :**
-   ```bash
-   npm run dev
-   ```
+| Commande | Rôle |
+| --- | --- |
+| `npm run dev` | Serveur de développement |
+| `npm run build` | Vérification des types et compilation dans `dist/` |
+| `npm run preview` | Sert la version compilée (http://localhost:4173) |
+| `npm test` | Tests automatisés |
+| `npm run lint` | Analyse statique |
+| `npm run check` | Lint, tests et compilation |
 
-5. **Ouvrir l'application :**
-   Ouvrez votre navigateur et rendez-vous sur [http://localhost:5173](http://localhost:5173).
+## Déploiement
 
-## 💡 Comment utiliser l'application ?
+Publiez le contenu de `dist/` sur un hébergement statique en HTTPS.
 
-1. **Ajouter une tâche** : Tapez votre tâche, choisissez sa priorité, sa catégorie et (optionnellement) un minuteur, puis cliquez sur **Ajoutez**.
-2. **Charger les exemples** : Si votre liste est vide, cliquez sur le bouton **"Charger les 5 tâches d'exemple"** pour découvrir l'application avec des données pré-remplies.
-3. **Réorganiser** : Cliquez et maintenez le clic sur l'icône `⋮⋮` à gauche d'une tâche pour la faire glisser vers le haut ou le bas.
-4. **Terminer** : Cochez la case à gauche d'une tâche pour la sélectionner, puis cliquez sur **"Finir la sélection"** en haut à droite.
+Pour GitHub Pages, le flux `.github/workflows/deploy.yml` est prêt : activez
+*Settings → Pages → Source : GitHub Actions*, puis poussez sur `main`.
 
-## 📄 Licence
+## Icônes provisoires
 
-Ce projet est sous licence MIT. Vous êtes libre de l'utiliser, de le modifier et de le distribuer.
+Les favicons et icônes de `public/` sont **temporaires**. Remplacez-les par votre identité
+visuelle en gardant les mêmes noms et tailles (voir [docs/CONFIGURATION.md](docs/CONFIGURATION.md)).
 
----
-*Développé avec ❤️ par [Neel / MJoel-Neel]*
-***
+## Documentation
+
+- [Guide d'utilisation](docs/GUIDE_UTILISATION.md)
+- [Description du projet](docs/DESCRIPTION_PROJET.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Configuration](docs/CONFIGURATION.md)
+
+## Licence
+
+MIT, voir [LICENSE](LICENSE).

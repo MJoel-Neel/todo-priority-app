@@ -1,13 +1,61 @@
 <!doctype html>
-<html lang="en" data-theme="night">
+<html lang="fr" data-theme="night">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>todo priority app by Neel</title>
+    <title>Todo Priority – Liste de tâches avec priorités et minuteur</title>
+    <meta
+      name="description"
+      content="Organisez vos tâches par priorité et catégorie, avec échéances et minuteur. Gratuit, sans compte : vos données restent dans votre navigateur."
+    />
+    <meta name="theme-color" content="#0f172a" />
+
+    <!-- Icônes provisoires : remplacez les fichiers de public/ par votre identité visuelle. -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Todo Priority" />
+    <meta property="og:title" content="Todo Priority – Liste de tâches avec priorités et minuteur" />
+    <meta
+      property="og:description"
+      content="Priorités, catégories, échéances et minuteur. Sans compte, vos données restent chez vous."
+    />
+    <meta name="twitter:title" content="Todo Priority – Liste de tâches avec priorités et minuteur" />
+    <meta
+      name="twitter:description"
+      content="Priorités, catégories, échéances et minuteur. Sans compte, vos données restent chez vous."
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Todo Priority",
+        "description": "Liste de tâches avec priorités, catégories, échéances et minuteur.",
+        "inLanguage": "fr",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Navigateur web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+      }
+    </script>
+
+    <!-- Applique le thème choisi avant le premier affichage. -->
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="max-width: 32rem; margin: 3rem auto; padding: 1rem; font-family: sans-serif">
+        <h1>Todo Priority</h1>
+        <p>Cette liste de tâches a besoin de JavaScript pour fonctionner.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
