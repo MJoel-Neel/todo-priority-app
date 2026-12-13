@@ -1,73 +1,77 @@
-# React + TypeScript + Vite
+# Todo Priority App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Liste de tâches personnelle en français : priorités, catégories, échéances et minuteur.
+Sans compte ni serveur : les données restent dans votre navigateur.
 
-Currently, two official plugins are available:
+![Aperçu de l'application](docs/images/apercu.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Fonctionnalités
 
-## React Compiler
+- Ajout, modification, suppression avec annulation
+- Priorités (Urgente, Moyenne, Basse) et catégories personnalisables
+- Saisie rapide : `Lait #courses !urgent`
+- Échéances, retards et tâches récurrentes (jour, semaine, mois)
+- Sous-tâches
+- Minuteur avec démarrage, pause, remise à zéro, signal sonore et notification
+- Tâches terminées conservées et restaurables
+- Recherche, filtres, tri et réorganisation à la souris, au doigt ou au clavier
+- Export et import JSON
+- Thème sombre, clair ou système
+- Application installable, utilisable hors ligne
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technologies
 
-## Expanding the ESLint configuration
+React 19, TypeScript, Vite 7, Tailwind CSS 4, DaisyUI 5, dnd-kit, lucide-react,
+vite-plugin-pwa, Vitest et Testing Library.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Prérequis
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Node.js 22.12 ou plus récent (version conseillée dans `.nvmrc`)
+- npm
+- Navigateur récent
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Installation et lancement
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm ci
+npm run dev        # http://localhost:5173
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Configuration
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Aucune n'est nécessaire en local. Les variables facultatives sont décrites dans
+[`.env.example`](.env.example) et [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Commandes
+
+| Commande | Rôle |
+| --- | --- |
+| `npm run dev` | Serveur de développement |
+| `npm run build` | Vérification des types et compilation dans `dist/` |
+| `npm run preview` | Sert la version compilée (http://localhost:4173) |
+| `npm test` | Tests automatisés |
+| `npm run lint` | Analyse statique |
+| `npm run check` | Lint, tests et compilation |
+
+## Déploiement
+
+Publiez le contenu de `dist/` sur un hébergement statique en HTTPS.
+
+Pour GitHub Pages, le flux `.github/workflows/deploy.yml` est prêt : activez
+*Settings → Pages → Source : GitHub Actions*, puis poussez sur `main`.
+
+## Icônes provisoires
+
+Les favicons et icônes de `public/` sont **temporaires**. Remplacez-les par votre identité
+visuelle en gardant les mêmes noms et tailles (voir [docs/CONFIGURATION.md](docs/CONFIGURATION.md)).
+
+## Documentation
+
+- [Guide d'utilisation](docs/GUIDE_UTILISATION.md)
+- [Description du projet](docs/DESCRIPTION_PROJET.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Configuration](docs/CONFIGURATION.md)
+
+## Licence
+
+MIT, voir [LICENSE](LICENSE).
