@@ -1,5 +1,5 @@
 import { GripVertical, Trash, Timer } from "lucide-react";
-import type { Todo } from "./App";
+import type { Todo } from "./domain/types";
 
 type Props = {
   todo: Todo;
@@ -57,12 +57,13 @@ const TodoItem = ({ todo, onDelete, isSelected, onToggleSelect, onDragStart, onD
                 {todo.category}
               </span>
 
-              {todo.timeLeft !== undefined && (
+              {/* Updated to use the timer object from your domain types */}
+              {todo.timer !== null && (
                 <span className={`badge badge-sm font-mono gap-1 shrink-0 ${
-                  todo.timeLeft === 0 ? "badge-error animate-pulse" : "badge-primary"
+                  todo.timer.remaining === 0 ? "badge-error animate-pulse" : "badge-primary"
                 }`}>
                   <Timer className="w-3 h-3" />
-                  {todo.timeLeft === 0 ? "Terminé!" : formatTime(todo.timeLeft)}
+                  {todo.timer.remaining === 0 ? "Terminé!" : formatTime(todo.timer.remaining)}
                 </span>
               )}
             </div>
